@@ -1,0 +1,31 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+planner_node:
+  ros__parameters:
+    planner: "dijkstra"
+    neighbours: 8
+    heuristic_weight: 0.0
+    safety_margin: 0.7
+    unknown_cost: 2.0
+    occupied_threshold: 65
+    smoothing: "until_no_change"
+    replan_period: 1.0
+
+mission_node:
+  ros__parameters:
+    takeoff_altitude: 2.0
+    max_speed: 0.7
+    min_speed: 0.1
+    slowdown_radius: 1.0
+    lookahead: 0.6
+    waypoint_tolerance: 0.2
+    critical_distance: 0.35
+    stop_distance: 0.6
+    takeoff_timeout: 60.0
+    segment_timeout: 240.0
+    mission_timeout: 900.0
+    path_wait_timeout: 30.0
+    data_timeout: 3.0
+    hover_time: 3.0
