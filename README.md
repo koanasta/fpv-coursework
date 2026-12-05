@@ -31,6 +31,74 @@ Gazebo Harmonic + ArduPilot SITL + ROS 2 Jazzy + slam_toolbox.
 - ROS 2 Jazzy, Gazebo Harmonic
 - робочий простір ArduPilot `~/ardu_ws` з пакетами `ardupilot_gz`, `ardupilot_gazebo`, `ardupilot_sitl`
 - `sudo apt install ros-jazzy-slam-toolbox python3-pytest-cov`
+- MAVProxy у virtualenv `~/venv-ardupilot` (скрипти активують його автоматично, якщо він є)
+
+## Збирання
+
+```
+./scripts/build.sh
+```
+
+## Запуск
+
+Повний політ однією командою (симулятор, SLAM, планувальник, місія, автоматична зупинка після посадки):
+
+```
+./scripts/fly.sh
+```
+
+Зі статичною перешкодою (ставиться до зльоту, координати в метрах від старту):
+
+```
+STATIC_OBSTACLE="2.0 0.5" ./scripts/fly.sh run_tag:=t3_static
+```
+
+Зі статичною і динамічною перешкодою (динамічна з'являється у випадковому місці на поточному шляху під час польоту до точки `obstacle_goal`):
+
+```
+STATIC_OBSTACLE="2.0 0.5" ./scripts/fly.sh dynamic_obstacle:=true run_tag:=t4_dynamic
+```
+
+Інший безпечний відступ:
+
+```
+STATIC_OBSTACLE="2.0 0.5" ./scripts/fly.sh safety_margin:=0.6 run_tag:=margin_06
+```
+
+Запуск по частинах у двох терміналах:
+
+```
+./scripts/start_sim.sh
+./scripts/run_mission.sh
+```
+
+Ручне додавання перешкоди під час польоту:
+
+```
+source scripts/setup_env.sh
+ros2 run maze_flight spawn_obstacle 4.0 1.0
+```
+
+## Зупинка
+
+```
+./scripts/stop_all.sh
+```
+
+## Результати
+
+Кожен запуск зберігається в `results/<дата>_<run_tag>/`:
+
+- `events.csv` — журнал станів і подій
+- `telemetry.csv` — положення, команди швидкості, відстань LiDAR
+- `summary.json` — показники місії
+- `map_and_paths.json` — карта SLAM і всі шляхи
+
+Графік карти з маршрутом:
+
+```
+python3 scripts/plot_run.py results/<папка запуску>
+```
 
 ## Структура
 
@@ -41,6 +109,15 @@ src/maze_flight/
     planners.py      Dijkstra (і A* для заміни алгоритму)
     path_tools.py    скорочення і згладжування шляху, метрики шляху
     route.py         маршрут і перевірка досягнення точок
+    follower.py      команди швидкості для руху за шляхом
+    safety.py        перевірки LiDAR і тайм-аутів
+    metrics.py       журнал і показники місії
+    obstacles.py     вибір місця і створення перешкоди
+    planner_node.py  ROS 2 вузол планувальника
+    mission_node.py  ROS 2 вузол місії (стани, зліт, рух, посадка)
+    obstacle_spawner.py  ROS 2 вузол динамічної перешкоди
+  launch/
+    mission.launch.py
   config/
     params.yaml      параметри вузлів
     route_r08.yaml   маршрут варіанта
