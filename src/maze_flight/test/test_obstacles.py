@@ -71,3 +71,18 @@ def test_choose_on_path_none_when_too_short():
     place = obstacles.choose_on_path(grid, [(1.0, 2.0), (2.0, 2.0)], (1.0, 2.0), (2.0, 2.0),
                                      random.Random(0))
     assert place is None
+
+
+def test_path_ahead_drops_passed_part():
+    path = [(0.0, 0.0), (2.0, 0.0), (2.0, 2.0)]
+    assert obstacles.path_ahead(path, (2.0, 0.5)) == [(2.0, 0.5), (2.0, 2.0)]
+    assert obstacles.path_ahead([(1.0, 1.0)], (0.0, 0.0)) == [(1.0, 1.0)]
+
+
+def test_choose_never_behind_drone():
+    grid = corridor()
+    path = [(1.0, 2.0), (9.0, 2.0)]
+    for seed in range(5):
+        place = obstacles.choose_on_path(grid, path, (4.0, 2.0), (9.0, 2.0),
+                                         random.Random(seed), size=0.4, safety_margin=0.3)
+        assert place[0] >= 5.5

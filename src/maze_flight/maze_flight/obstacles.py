@@ -1,6 +1,7 @@
 import math
 import subprocess
 
+from .follower import closest_segment
 from .planners import DijkstraPlanner
 
 
@@ -85,9 +86,17 @@ def is_valid_place(grid, x, y, size, drone, goal, min_from_drone, min_from_goal,
     return True
 
 
+def path_ahead(path, drone):
+    if len(path) < 2:
+        return list(path)
+    index = closest_segment(drone, path)
+    return [drone] + path[index + 1:]
+
+
 def choose_on_path(grid, path, drone, goal, rng, size=0.5, min_from_drone=1.5,
                    min_from_goal=1.0, min_from_wall=0.6, safety_margin=0.7):
-    candidates = [p for p in points_along_path(path, 0.1)
+    ahead = path_ahead(path, drone)
+    candidates = [p for p in points_along_path(ahead, 0.1)
                   if is_valid_place(grid, p[0], p[1], size, drone, goal,
                                     min_from_drone, min_from_goal, min_from_wall)]
     rng.shuffle(candidates)

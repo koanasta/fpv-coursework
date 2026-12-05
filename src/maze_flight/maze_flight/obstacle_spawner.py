@@ -71,9 +71,10 @@ class ObstacleSpawner(Node):
         self.goal_index = int(round(msg.pose.position.z)) + 1
 
     def path_callback(self, msg):
-        if msg.poses and self.goal_index == self.trigger_goal and self.path_time is None:
+        if msg.poses and self.goal_index == self.trigger_goal:
             self.path = [(p.pose.position.x, p.pose.position.y) for p in msg.poses]
-            self.path_time = self.now()
+            if self.path_time is None:
+                self.path_time = self.now()
 
     def drone_position(self):
         try:
