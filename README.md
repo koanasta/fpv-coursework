@@ -59,6 +59,13 @@ STATIC_OBSTACLE="2.0 0.5" ./scripts/fly.sh run_tag:=t3_static
 STATIC_OBSTACLE="2.0 0.5" ./scripts/fly.sh dynamic_obstacle:=true run_tag:=t4_dynamic
 ```
 
+Для запису відео (вікно Gazebo з камерою, що стежить за дроном, і RViz з картою та шляхом):
+
+```
+GUI=true ./scripts/fly.sh rviz:=true run_tag:=video_base
+GUI=true STATIC_OBSTACLE="2.0 0.5" ./scripts/fly.sh rviz:=true dynamic_obstacle:=true obstacle_delay:=3.0 run_tag:=video_obstacles
+```
+
 Інший безпечний відступ:
 
 ```

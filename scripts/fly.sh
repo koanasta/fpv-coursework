@@ -4,6 +4,9 @@ TIMEOUT=${FLIGHT_TIMEOUT:-1500}
 mkdir -p "$SCRIPTS/../log"
 "$SCRIPTS/start_sim.sh" use_gz_sim_gui:=${GUI:-false} > "$SCRIPTS/../log/sim.log" 2>&1 &
 SIM_PID=$!
+if [ "$GUI" = "true" ]; then
+    "$SCRIPTS/follow_camera.sh" > /dev/null 2>&1 &
+fi
 sleep 15
 if [ -n "$STATIC_OBSTACLE" ]; then
     source "$SCRIPTS/setup_env.sh"
