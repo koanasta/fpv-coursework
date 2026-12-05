@@ -22,6 +22,11 @@ setup(
     license="MIT",
     tests_require=["pytest"],
     entry_points={
-        "console_scripts": [],
+        "console_scripts": [
+            "planner_node = maze_flight.planner_node:main",
+            "mission_node = maze_flight.mission_node:main",
+            "obstacle_spawner = maze_flight.obstacle_spawner:main",
+            "spawn_obstacle = maze_flight.obstacle_spawner:spawn_static",
+        ],
     },
 )
