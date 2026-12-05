@@ -1,0 +1,208 @@
+{
+  "params": {
+    "route_code": "R08",
+    "axis_direction": 1.0,
+    "takeoff_altitude": 2.0,
+    "max_speed": 0.7,
+    "min_speed": 0.1,
+    "slowdown_radius": 1.0,
+    "lookahead": 0.6,
+    "waypoint_tolerance": 0.2,
+    "critical_distance": 0.35,
+    "stop_distance": 0.6,
+    "takeoff_timeout": 60.0,
+    "segment_timeout": 240.0,
+    "mission_timeout": 900.0,
+    "path_wait_timeout": 30.0,
+    "data_timeout": 3.0,
+    "ready_timeout": 300.0,
+    "hover_time": 3.0,
+    "safety_margin": 0.7,
+    "smoothing": "until_no_change",
+    "run_tag": "t3_static",
+    "map_frame": "map",
+    "base_frame": "base_link",
+    "route_offsets": [
+      [
+        5.8,
+        1.4
+      ],
+      [
+        8.2,
+        0.5
+      ],
+      [
+        7.0,
+        0.0
+      ],
+      [
+        5.2,
+        0.0
+      ],
+      [
+        4.0,
+        0.0
+      ]
+    ]
+  },
+  "success": true,
+  "finish_reason": "all points reached",
+  "planned_length_m": 13.628,
+  "final_planned_length_m": 12.577,
+  "travelled_m": 13.11,
+  "plan_time_ms_total": 502.3,
+  "plan_time_ms_mean": 83.7,
+  "expanded_cells_total": 7981,
+  "expanded_cells_first_plans": 5458,
+  "replans": 1,
+  "straight_moves": 97,
+  "diagonal_moves": 31,
+  "turns": 2,
+  "mission_time_s": 42.0,
+  "min_lidar_m": 0.719,
+  "waypoint_errors_m": [
+    0.118,
+    0.095,
+    0.149,
+    0.129,
+    0.129
+  ],
+  "max_waypoint_error_m": 0.149,
+  "mean_waypoint_error_m": 0.124,
+  "waypoints": [
+    {
+      "index": 1,
+      "target": [
+        5.801,
+        1.401
+      ],
+      "actual": [
+        5.684,
+        1.379
+      ],
+      "error": 0.118
+    },
+    {
+      "index": 2,
+      "target": [
+        8.201,
+        0.501
+      ],
+      "actual": [
+        8.11,
+        0.531
+      ],
+      "error": 0.095
+    },
+    {
+      "index": 3,
+      "target": [
+        7.001,
+        0.001
+      ],
+      "actual": [
+        7.143,
+        0.044
+      ],
+      "error": 0.149
+    },
+    {
+      "index": 4,
+      "target": [
+        5.201,
+        0.001
+      ],
+      "actual": [
+        5.329,
+        0.007
+      ],
+      "error": 0.129
+    },
+    {
+      "index": 5,
+      "target": [
+        4.001,
+        0.001
+      ],
+      "actual": [
+        4.13,
+        -0.004
+      ],
+      "error": 0.129
+    }
+  ],
+  "plans": [
+    {
+      "reason": "new_goal",
+      "goal_index": 0,
+      "found": true,
+      "plan_time_ms": 176.1,
+      "expanded": 2833,
+      "length": 6.479,
+      "straight": 42,
+      "diagonal": 17,
+      "turns": 2,
+      "points": 4
+    },
+    {
+      "reason": "blocked",
+      "goal_index": 0,
+      "found": true,
+      "plan_time_ms": 160.49,
+      "expanded": 2523,
+      "length": 5.428,
+      "straight": 35,
+      "diagonal": 16,
+      "turns": 3,
+      "points": 5
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 1,
+      "found": true,
+      "plan_time_ms": 93.06,
+      "expanded": 1473,
+      "length": 2.659,
+      "straight": 17,
+      "diagonal": 9,
+      "turns": 0,
+      "points": 2
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 2,
+      "found": true,
+      "plan_time_ms": 19.98,
+      "expanded": 369,
+      "length": 1.235,
+      "straight": 6,
+      "diagonal": 5,
+      "turns": 0,
+      "points": 2
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 3,
+      "found": true,
+      "plan_time_ms": 31.17,
+      "expanded": 531,
+      "length": 1.934,
+      "straight": 19,
+      "diagonal": 0,
+      "turns": 0,
+      "points": 2
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 4,
+      "found": true,
+      "plan_time_ms": 21.52,
+      "expanded": 252,
+      "length": 1.321,
+      "straight": 13,
+      "diagonal": 0,
+      "turns": 0,
+      "points": 2
+    }
+  ]
+}

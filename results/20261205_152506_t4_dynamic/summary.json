@@ -1,0 +1,220 @@
+{
+  "params": {
+    "route_code": "R08",
+    "axis_direction": 1.0,
+    "takeoff_altitude": 2.0,
+    "max_speed": 0.7,
+    "min_speed": 0.1,
+    "slowdown_radius": 1.0,
+    "lookahead": 0.6,
+    "waypoint_tolerance": 0.2,
+    "critical_distance": 0.35,
+    "stop_distance": 0.6,
+    "takeoff_timeout": 60.0,
+    "segment_timeout": 240.0,
+    "mission_timeout": 900.0,
+    "path_wait_timeout": 30.0,
+    "data_timeout": 3.0,
+    "ready_timeout": 300.0,
+    "hover_time": 3.0,
+    "safety_margin": 0.7,
+    "smoothing": "until_no_change",
+    "run_tag": "t4_dynamic",
+    "map_frame": "map",
+    "base_frame": "base_link",
+    "route_offsets": [
+      [
+        5.8,
+        1.4
+      ],
+      [
+        8.2,
+        0.5
+      ],
+      [
+        7.0,
+        0.0
+      ],
+      [
+        5.2,
+        0.0
+      ],
+      [
+        4.0,
+        0.0
+      ]
+    ]
+  },
+  "success": true,
+  "finish_reason": "all points reached",
+  "planned_length_m": 13.582,
+  "final_planned_length_m": 12.699,
+  "travelled_m": 14.032,
+  "plan_time_ms_total": 699.6,
+  "plan_time_ms_mean": 99.9,
+  "expanded_cells_total": 9737,
+  "expanded_cells_first_plans": 5264,
+  "replans": 2,
+  "straight_moves": 97,
+  "diagonal_moves": 30,
+  "turns": 2,
+  "mission_time_s": 44.4,
+  "min_lidar_m": 0.576,
+  "waypoint_errors_m": [
+    0.128,
+    0.104,
+    0.145,
+    0.127,
+    0.116
+  ],
+  "max_waypoint_error_m": 0.145,
+  "mean_waypoint_error_m": 0.124,
+  "waypoints": [
+    {
+      "index": 1,
+      "target": [
+        5.801,
+        1.401
+      ],
+      "actual": [
+        5.703,
+        1.319
+      ],
+      "error": 0.128
+    },
+    {
+      "index": 2,
+      "target": [
+        8.201,
+        0.501
+      ],
+      "actual": [
+        8.103,
+        0.535
+      ],
+      "error": 0.104
+    },
+    {
+      "index": 3,
+      "target": [
+        7.001,
+        0.001
+      ],
+      "actual": [
+        7.14,
+        0.043
+      ],
+      "error": 0.145
+    },
+    {
+      "index": 4,
+      "target": [
+        5.201,
+        0.001
+      ],
+      "actual": [
+        5.328,
+        0.009
+      ],
+      "error": 0.127
+    },
+    {
+      "index": 5,
+      "target": [
+        4.001,
+        0.001
+      ],
+      "actual": [
+        4.117,
+        -0.005
+      ],
+      "error": 0.116
+    }
+  ],
+  "plans": [
+    {
+      "reason": "new_goal",
+      "goal_index": 0,
+      "found": true,
+      "plan_time_ms": 201.25,
+      "expanded": 2833,
+      "length": 6.479,
+      "straight": 42,
+      "diagonal": 17,
+      "turns": 2,
+      "points": 4
+    },
+    {
+      "reason": "blocked",
+      "goal_index": 0,
+      "found": true,
+      "plan_time_ms": 151.84,
+      "expanded": 2274,
+      "length": 5.238,
+      "straight": 38,
+      "diagonal": 12,
+      "turns": 3,
+      "points": 5
+    },
+    {
+      "reason": "blocked",
+      "goal_index": 0,
+      "found": true,
+      "plan_time_ms": 177.42,
+      "expanded": 2199,
+      "length": 5.596,
+      "straight": 25,
+      "diagonal": 23,
+      "turns": 7,
+      "points": 9
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 1,
+      "found": true,
+      "plan_time_ms": 102.91,
+      "expanded": 1292,
+      "length": 2.624,
+      "straight": 17,
+      "diagonal": 8,
+      "turns": 0,
+      "points": 2
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 2,
+      "found": true,
+      "plan_time_ms": 19.66,
+      "expanded": 357,
+      "length": 1.229,
+      "straight": 6,
+      "diagonal": 5,
+      "turns": 0,
+      "points": 2
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 3,
+      "found": true,
+      "plan_time_ms": 30.82,
+      "expanded": 530,
+      "length": 1.931,
+      "straight": 19,
+      "diagonal": 0,
+      "turns": 0,
+      "points": 2
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 4,
+      "found": true,
+      "plan_time_ms": 15.68,
+      "expanded": 252,
+      "length": 1.319,
+      "straight": 13,
+      "diagonal": 0,
+      "turns": 0,
+      "points": 2
+    }
+  ]
+}
