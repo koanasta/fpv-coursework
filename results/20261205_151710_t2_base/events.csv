@@ -1,0 +1,57 @@
+time,state,message
+0.00,WAIT_READY,"Mission node started, route R08, 5 points, results in /home/kobri/drone_course/results/20261205_151710_t2_base"
+5.50,WAIT_READY,"All topics, services and transforms are ready"
+5.50,PREARM,state changed from WAIT_READY
+14.90,PREARM,Pre-arm check passed
+14.90,SET_GUIDED,state changed from PREARM
+15.00,SET_GUIDED,GUIDED mode enabled
+15.00,ARMING,state changed from SET_GUIDED
+15.11,ARMING,Motors armed
+15.11,TAKEOFF,state changed from ARMING
+15.20,TAKEOFF,Taking off to 2.0 m
+15.20,CLIMBING,state changed from TAKEOFF
+20.30,CLIMBING,"Altitude 1.84 m reached, hovering"
+23.30,CLIMBING,"Start position (0.001, 0.002)"
+23.30,CLIMBING,"Point 1: (5.801, 1.402)"
+23.30,CLIMBING,"Point 2: (8.201, 0.502)"
+23.30,CLIMBING,"Point 3: (7.001, 0.002)"
+23.30,CLIMBING,"Point 4: (5.201, 0.002)"
+23.30,CLIMBING,"Point 5: (4.001, 0.002)"
+23.30,NEXT_GOAL,state changed from CLIMBING
+23.40,NEXT_GOAL,"Flying to point 1: (5.80, 1.40)"
+23.40,WAIT_PATH,state changed from NEXT_GOAL
+23.60,FOLLOW,state changed from WAIT_PATH
+32.90,STOPPING,state changed from FOLLOW
+33.40,STOPPING,"Point 1 reached, error 0.108 m"
+33.40,NEXT_GOAL,state changed from STOPPING
+33.50,NEXT_GOAL,"Flying to point 2: (8.20, 0.50)"
+33.50,WAIT_PATH,state changed from NEXT_GOAL
+33.60,FOLLOW,state changed from WAIT_PATH
+38.20,STOPPING,state changed from FOLLOW
+38.70,STOPPING,"Point 2 reached, error 0.093 m"
+38.70,NEXT_GOAL,state changed from STOPPING
+38.80,NEXT_GOAL,"Flying to point 3: (7.00, 0.00)"
+38.80,WAIT_PATH,state changed from NEXT_GOAL
+38.90,FOLLOW,state changed from WAIT_PATH
+41.50,STOPPING,state changed from FOLLOW
+41.80,STOPPING,"Point 3 reached, error 0.146 m"
+41.80,NEXT_GOAL,state changed from STOPPING
+41.90,NEXT_GOAL,"Flying to point 4: (5.20, 0.00)"
+41.90,WAIT_PATH,state changed from NEXT_GOAL
+42.00,FOLLOW,state changed from WAIT_PATH
+45.60,STOPPING,state changed from FOLLOW
+46.00,STOPPING,"Point 4 reached, error 0.129 m"
+46.00,NEXT_GOAL,state changed from STOPPING
+46.10,NEXT_GOAL,"Flying to point 5: (4.00, 0.00)"
+46.10,WAIT_PATH,state changed from NEXT_GOAL
+46.20,FOLLOW,state changed from WAIT_PATH
+48.70,STOPPING,state changed from FOLLOW
+49.10,STOPPING,"Point 5 reached, error 0.125 m"
+49.10,STOPPING,"All points reached, landing"
+49.10,LANDING,state changed from STOPPING
+49.20,LANDING,LAND mode enabled
+49.20,WAIT_LANDED,state changed from LANDING
+55.70,WAIT_LANDED,Landed and disarmed
+55.70,FINISHED,state changed from WAIT_LANDED
+55.70,FINISHED,"Mission finished: success=True, reason: all points reached"
+55.70,FINISHED,"Planned length 13.094 m, travelled 12.571 m, time 40.5 s, replans 0, min LiDAR 0.731 m"
