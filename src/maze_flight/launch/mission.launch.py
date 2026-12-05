@@ -68,6 +68,15 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration("dynamic_obstacle")),
     )
 
+    rviz = Node(
+        package="rviz2",
+        executable="rviz2",
+        name="rviz2",
+        arguments=["-d", os.path.join(pkg, "config", "mission.rviz")],
+        parameters=[{"use_sim_time": True}],
+        condition=IfCondition(LaunchConfiguration("rviz")),
+    )
+
     stop_after_mission = RegisterEventHandler(
         OnProcessExit(target_action=mission, on_exit=[EmitEvent(event=Shutdown())])
     )
@@ -83,9 +92,11 @@ def generate_launch_description():
         DeclareLaunchArgument("obstacle_goal", default_value="1"),
         DeclareLaunchArgument("obstacle_delay", default_value="5.0"),
         DeclareLaunchArgument("obstacle_seed", default_value="-1"),
+        DeclareLaunchArgument("rviz", default_value="false"),
         slam,
         planner,
         mission,
         spawner,
+        rviz,
         stop_after_mission,
     ])
