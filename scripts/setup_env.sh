@@ -11,3 +11,4 @@ if [ -f "$REPO_DIR/install/setup.bash" ]; then
     source "$REPO_DIR/install/setup.bash"
 fi
 export SDF_PATH=$SDF_PATH:$HOME/ardu_ws/install/ardupilot_gz_description/share/ardupilot_gz_description/models
+export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$HOME/ardu_ws/install/ardupilot_gazebo/share
