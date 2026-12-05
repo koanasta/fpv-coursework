@@ -1,0 +1,133 @@
+{
+  "params": {
+    "route_code": "R08",
+    "axis_direction": 1.0,
+    "takeoff_altitude": 2.0,
+    "max_speed": 0.7,
+    "min_speed": 0.1,
+    "slowdown_radius": 1.0,
+    "lookahead": 0.6,
+    "waypoint_tolerance": 0.2,
+    "critical_distance": 0.35,
+    "stop_distance": 0.6,
+    "takeoff_timeout": 60.0,
+    "segment_timeout": 240.0,
+    "mission_timeout": 900.0,
+    "path_wait_timeout": 30.0,
+    "data_timeout": 3.0,
+    "ready_timeout": 300.0,
+    "hover_time": 3.0,
+    "safety_margin": 0.8,
+    "smoothing": "until_no_change",
+    "run_tag": "margin_08",
+    "map_frame": "map",
+    "base_frame": "base_link",
+    "route_offsets": [
+      [
+        5.8,
+        1.4
+      ],
+      [
+        8.2,
+        0.5
+      ],
+      [
+        7.0,
+        0.0
+      ],
+      [
+        5.2,
+        0.0
+      ],
+      [
+        4.0,
+        0.0
+      ]
+    ]
+  },
+  "success": false,
+  "finish_reason": "no path to the point",
+  "planned_length_m": 9.305,
+  "final_planned_length_m": 8.396,
+  "travelled_m": 9.367,
+  "plan_time_ms_total": 394.4,
+  "plan_time_ms_mean": 131.5,
+  "expanded_cells_total": 6285,
+  "expanded_cells_first_plans": 4008,
+  "replans": 1,
+  "straight_moves": 64,
+  "diagonal_moves": 24,
+  "turns": 1,
+  "mission_time_s": 69.2,
+  "min_lidar_m": 0.791,
+  "waypoint_errors_m": [
+    0.1,
+    0.101
+  ],
+  "max_waypoint_error_m": 0.101,
+  "mean_waypoint_error_m": 0.101,
+  "waypoints": [
+    {
+      "index": 1,
+      "target": [
+        5.801,
+        1.402
+      ],
+      "actual": [
+        5.725,
+        1.337
+      ],
+      "error": 0.1
+    },
+    {
+      "index": 2,
+      "target": [
+        8.201,
+        0.502
+      ],
+      "actual": [
+        8.104,
+        0.531
+      ],
+      "error": 0.101
+    }
+  ],
+  "plans": [
+    {
+      "reason": "new_goal",
+      "goal_index": 0,
+      "found": true,
+      "plan_time_ms": 185.35,
+      "expanded": 2721,
+      "length": 6.695,
+      "straight": 48,
+      "diagonal": 15,
+      "turns": 1,
+      "points": 3
+    },
+    {
+      "reason": "blocked",
+      "goal_index": 0,
+      "found": true,
+      "plan_time_ms": 131.78,
+      "expanded": 2277,
+      "length": 5.786,
+      "straight": 35,
+      "diagonal": 18,
+      "turns": 4,
+      "points": 6
+    },
+    {
+      "reason": "new_goal",
+      "goal_index": 1,
+      "found": true,
+      "plan_time_ms": 77.28,
+      "expanded": 1287,
+      "length": 2.61,
+      "straight": 16,
+      "diagonal": 9,
+      "turns": 0,
+      "points": 2
+    }
+  ]
+}

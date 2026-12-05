@@ -119,7 +119,9 @@ src/maze_flight/
   launch/
     mission.launch.py
   config/
-    params.yaml      параметри вузлів
+    params.yaml      параметри вузлів (безпечний відступ, гранична швидкість і режим
+                     згладжування задаються аргументами launch: safety_margin,
+                     max_speed, smoothing; базові значення 0.7, 0.7, until_no_change)
     route_r08.yaml   маршрут варіанта
     slam.yaml        параметри slam_toolbox
   test/              модульні тести

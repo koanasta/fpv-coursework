@@ -1,0 +1,45 @@
+time,state,message
+0.00,WAIT_READY,"Mission node started, route R08, 5 points, results in /home/kobri/drone_course/results/20261205_153655_margin_08"
+10.10,WAIT_READY,"All topics, services and transforms are ready"
+10.10,PREARM,state changed from WAIT_READY
+13.30,PREARM,Pre-arm check passed
+13.30,SET_GUIDED,state changed from PREARM
+13.40,SET_GUIDED,GUIDED mode enabled
+13.40,ARMING,state changed from SET_GUIDED
+13.51,ARMING,Motors armed
+13.51,TAKEOFF,state changed from ARMING
+13.60,TAKEOFF,Taking off to 2.0 m
+13.60,CLIMBING,state changed from TAKEOFF
+18.70,CLIMBING,"Altitude 1.83 m reached, hovering"
+21.70,CLIMBING,"Start position (0.001, 0.002)"
+21.70,CLIMBING,"Point 1: (5.801, 1.402)"
+21.70,CLIMBING,"Point 2: (8.201, 0.502)"
+21.70,CLIMBING,"Point 3: (7.001, 0.002)"
+21.70,CLIMBING,"Point 4: (5.201, 0.002)"
+21.70,CLIMBING,"Point 5: (4.001, 0.002)"
+21.70,NEXT_GOAL,state changed from CLIMBING
+21.80,NEXT_GOAL,"Flying to point 1: (5.80, 1.40)"
+21.80,WAIT_PATH,state changed from NEXT_GOAL
+22.00,FOLLOW,state changed from WAIT_PATH
+24.00,FOLLOW,"Planner cancelled the current path, stopping"
+24.00,WAIT_PATH,state changed from FOLLOW
+24.80,FOLLOW,state changed from WAIT_PATH
+33.30,STOPPING,state changed from FOLLOW
+33.80,STOPPING,"Point 1 reached, error 0.100 m"
+33.80,NEXT_GOAL,state changed from STOPPING
+33.90,NEXT_GOAL,"Flying to point 2: (8.20, 0.50)"
+33.90,WAIT_PATH,state changed from NEXT_GOAL
+34.00,FOLLOW,state changed from WAIT_PATH
+38.50,STOPPING,state changed from FOLLOW
+39.00,STOPPING,"Point 2 reached, error 0.101 m"
+39.00,NEXT_GOAL,state changed from STOPPING
+39.10,NEXT_GOAL,"Flying to point 3: (7.00, 0.00)"
+39.10,WAIT_PATH,state changed from NEXT_GOAL
+69.20,WAIT_PATH,ERROR: Emergency landing: no path to the point
+69.20,LANDING,state changed from WAIT_PATH
+69.30,LANDING,LAND mode enabled
+69.30,WAIT_LANDED,state changed from LANDING
+82.80,WAIT_LANDED,Landed and disarmed
+82.80,FINISHED,state changed from WAIT_LANDED
+82.80,FINISHED,"Mission finished: success=False, reason: no path to the point"
+82.80,FINISHED,"Planned length 9.305 m, travelled 9.367 m, time 69.2 s, replans 1, min LiDAR 0.791 m"
