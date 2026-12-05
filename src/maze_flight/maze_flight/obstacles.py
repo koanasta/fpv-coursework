@@ -67,11 +67,14 @@ def add_box(grid, x, y, size):
     return result
 
 
-def path_exists_with_box(grid, x, y, size, start, goal, safety_margin):
-    test = add_box(grid, x, y, size).inflate(safety_margin)
+def path_exists_with_box(grid, x, y, size, start, goal, safety_margin, extra=0.1):
+    test = add_box(grid, x, y, size)
+    test.data[test.data < 0] = 100
+    test = test.inflate(safety_margin + extra)
     s = test.world_to_cell(*start)
     g = test.world_to_cell(*goal)
     test.clear_around(*s, 3)
+    test.clear_around(*g, 3)
     return DijkstraPlanner().plan(test, s, g).found
 
 

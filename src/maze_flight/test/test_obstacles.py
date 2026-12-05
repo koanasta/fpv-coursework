@@ -86,3 +86,15 @@ def test_choose_never_behind_drone():
         place = obstacles.choose_on_path(grid, path, (4.0, 2.0), (9.0, 2.0),
                                          random.Random(seed), size=0.4, safety_margin=0.3)
         assert place[0] >= 5.5
+
+
+def test_path_through_unknown_does_not_count():
+    data = np.full((40, 100), -1)
+    data[0, :] = 100
+    data[39, :] = 100
+    data[1:39, 0:60] = 0
+    grid = GridMap(data, 0.1, 0.0, 0.0)
+    assert not obstacles.path_exists_with_box(grid, 3.0, 2.0, 0.5, (1.0, 2.0), (8.0, 2.0), 0.3)
+    data[1:39, :] = 0
+    grid = GridMap(data, 0.1, 0.0, 0.0)
+    assert obstacles.path_exists_with_box(grid, 3.0, 2.0, 0.5, (1.0, 2.0), (8.0, 2.0), 0.3)
