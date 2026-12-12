@@ -26,3 +26,7 @@ mission_node:
     path_wait_timeout: 30.0
     data_timeout: 3.0
     hover_time: 3.0
+    landing_timeout: 120.0
+    stopping_timeout: 5.0
+    stopped_speed: 0.1
+    obstacle_sector_deg: 30.0

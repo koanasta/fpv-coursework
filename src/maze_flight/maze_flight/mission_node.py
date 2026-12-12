@@ -2,7 +2,6 @@ import json
 import math
 import os
 from datetime import datetime
-from functools import partial
 
 import rclpy
 from ardupilot_msgs.msg import Status
@@ -16,7 +15,7 @@ from std_msgs.msg import Empty, String
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformListener
 
-from . import follower, safety
+from . import follower, safety, tf_tools
 from .metrics import MissionLogger
 from .mission_states import FLYING_STATES, MissionState
 from .route import Mission, build_route, point_error, to_absolute
@@ -49,6 +48,10 @@ class MissionNode(Node):
         self.declare_parameter("data_timeout", 3.0)
         self.declare_parameter("ready_timeout", 300.0)
         self.declare_parameter("hover_time", 3.0)
+        self.declare_parameter("landing_timeout", 120.0)
+        self.declare_parameter("stopping_timeout", 5.0)
+        self.declare_parameter("stopped_speed", 0.1)
+        self.declare_parameter("obstacle_sector_deg", 30.0)
         self.declare_parameter("safety_margin", 0.7)
         self.declare_parameter("smoothing", "until_no_change")
         self.declare_parameter("results_dir", "results")
@@ -61,6 +64,7 @@ class MissionNode(Node):
             "slowdown_radius", "lookahead", "waypoint_tolerance", "critical_distance",
             "stop_distance", "takeoff_timeout", "segment_timeout", "mission_timeout",
             "path_wait_timeout", "data_timeout", "ready_timeout", "hover_time",
+            "landing_timeout", "stopping_timeout", "stopped_speed", "obstacle_sector_deg",
             "safety_margin", "smoothing", "run_tag", "map_frame", "base_frame",
         ]}
         self.offsets = build_route(self.get_parameter("route_points_x").value,
@@ -189,13 +193,11 @@ class MissionNode(Node):
                                "points": [[round(x, 3), round(y, 3)] for x, y in points]})
 
     def position(self):
-        try:
-            t = self.tf_buffer.lookup_transform(self.p["map_frame"], self.p["base_frame"],
-                                                rclpy.time.Time())
-        except Exception:
+        xy = tf_tools.lookup_xy(self.tf_buffer, self.p["map_frame"], self.p["base_frame"])
+        if xy is None:
             return None
         z = self.odometry.pose.pose.position.z if self.odometry else 0.0
-        return t.transform.translation.x, t.transform.translation.y, z
+        return xy[0], xy[1], z
 
     def yaw(self):
         if self.odometry is None:
@@ -457,7 +459,8 @@ class MissionNode(Node):
             closest = safety.min_distance(self.scan.ranges, self.scan.range_min,
                                           self.scan.range_max)
             ahead = safety.obstacle_ahead(self.scan, (vx, vy), self.yaw(),
-                                          self.p["stop_distance"])
+                                          self.p["stop_distance"],
+                                          math.radians(self.p["obstacle_sector_deg"]))
             if ahead or (closest is not None and closest < self.p["critical_distance"]):
                 self.info(f"Obstacle detected by LiDAR ({closest:.2f} m), stopping and replanning")
                 self.send_velocity(0.0, 0.0)
@@ -470,7 +473,8 @@ class MissionNode(Node):
 
     def handle_stopping(self, position):
         self.send_velocity(0.0, 0.0)
-        if self.horizontal_speed() > 0.1 and self.time_in_state() < 5.0:
+        if self.horizontal_speed() > self.p["stopped_speed"] and \
+                self.time_in_state() < self.p["stopping_timeout"]:
             return
         target = self.mission.current_target
         index = self.mission.index
@@ -518,7 +522,7 @@ class MissionNode(Node):
             else:
                 self.finish(True, "all points reached")
             return
-        if self.time_in_state() > 120.0:
+        if self.time_in_state() > self.p["landing_timeout"]:
             self.error("Landing timeout")
             self.finish(False, "landing timeout")
 
