@@ -33,3 +33,10 @@ STATIC_OBSTACLE="2.0 0.5" ./scripts/fly.sh dynamic_obstacle:=true
 ```
 ./scripts/run_tests.sh
 ```
+
+## Використані джерела
+
+- `src/maze_flight/config/slam.yaml` адаптовано з `slam_toolbox/config/mapper_params_online_async.yaml` (пакет slam_toolbox)
+- світ лабіринту та модель дрона: пакет `ardupilot_gz` (`iris_maze.launch.py`), підключається як залежність
+- алгоритм Дейкстри: Dijkstra E. W. A note on two problems in connexion with graphs, 1959
+- рух за шляхом (pure pursuit): Coulter R. C. Implementation of the Pure Pursuit Path Tracking Algorithm, CMU-RI-TR-92-01, 1992
