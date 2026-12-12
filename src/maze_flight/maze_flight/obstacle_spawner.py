@@ -9,6 +9,7 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener
 
+from . import tf_tools
 from .grid_map import GridMap
 from .obstacles import choose_on_path, spawn_in_gazebo
 
@@ -27,6 +28,8 @@ class ObstacleSpawner(Node):
         self.declare_parameter("x", float("nan"))
         self.declare_parameter("y", float("nan"))
         self.declare_parameter("safety_margin", 0.7)
+        self.declare_parameter("map_frame", "map")
+        self.declare_parameter("base_frame", "base_link")
 
         self.world = self.get_parameter("world").value
         self.trigger_goal = self.get_parameter("trigger_goal").value
@@ -36,6 +39,8 @@ class ObstacleSpawner(Node):
         self.fixed_x = self.get_parameter("x").value
         self.fixed_y = self.get_parameter("y").value
         self.safety_margin = self.get_parameter("safety_margin").value
+        self.map_frame = self.get_parameter("map_frame").value
+        self.base_frame = self.get_parameter("base_frame").value
         seed = self.get_parameter("seed").value
         self.rng = random.Random(None if seed < 0 else seed)
 
@@ -77,11 +82,7 @@ class ObstacleSpawner(Node):
                 self.path_time = self.now()
 
     def drone_position(self):
-        try:
-            t = self.tf_buffer.lookup_transform("map", "base_link", rclpy.time.Time())
-        except Exception:
-            return None
-        return t.transform.translation.x, t.transform.translation.y
+        return tf_tools.lookup_xy(self.tf_buffer, self.map_frame, self.base_frame)
 
     def check(self):
         if self.spawned or self.path_time is None or self.map_msg is None:

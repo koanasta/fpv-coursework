@@ -9,7 +9,7 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import Empty, String
 from tf2_ros import Buffer, TransformListener
 
-from . import path_tools
+from . import path_tools, tf_tools
 from .grid_map import GridMap
 from .planners import create_planner
 
@@ -87,11 +87,7 @@ class PlannerNode(Node):
             self.make_plan("blocked")
 
     def current_position(self):
-        try:
-            t = self.tf_buffer.lookup_transform(self.map_frame, self.base_frame, rclpy.time.Time())
-        except Exception:
-            return None
-        return t.transform.translation.x, t.transform.translation.y
+        return tf_tools.lookup_xy(self.tf_buffer, self.map_frame, self.base_frame)
 
     def inflated_grid(self):
         grid = GridMap.from_msg(self.map_msg, self.occupied_threshold)
